@@ -11,8 +11,8 @@
 
     <ImageView
         android:id="@+id/music_index_cover_image_view"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_gravity="center"
         android:layout_margin="2dp"
         android:background="?attr/colorSurfaceVariant"
@@ -22,8 +22,8 @@
 
     <View
         android:id="@+id/cover_image_separator"
-        android:layout_width="12dp"
-        android:layout_height="52dp"
+        android:layout_width="14dp"
+        android:layout_height="56dp"
         app:layout_constraintBottom_toBottomOf="@+id/music_index_cover_image_view"
         app:layout_constraintEnd_toStartOf="@+id/music_index_title_text_view"
         app:layout_constraintStart_toEndOf="@+id/music_index_cover_image_view"

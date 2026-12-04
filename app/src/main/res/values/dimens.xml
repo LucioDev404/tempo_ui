@@ -2,23 +2,43 @@
     <dimen name="appbar_header_height">296dp</dimen>
     <dimen name="activity_margin_content">24dp</dimen>
     <dimen name="bottom_sheet_behavior_peek_height">136dp</dimen>
-    <dimen name="bottom_sheet_peek_height">56dp</dimen>
+    <dimen name="bottom_sheet_peek_height">64dp</dimen>
     <dimen name="now_playing_bottom_peek_height">64dp</dimen>
     <dimen name="global_padding_bottom">164dp</dimen>
     <dimen name="radius">2dp</dimen>
     <dimen name="dots_height">2dp</dimen>
     <dimen name="downloaded_item_padding">12dp</dimen>
 
-    <!-- Shared spacing scale -->
-    <dimen name="spacing_xs">4dp</dimen>
-    <dimen name="spacing_sm">8dp</dimen>
-    <dimen name="spacing_md">12dp</dimen>
-    <dimen name="spacing_lg">16dp</dimen>
-    <dimen name="spacing_xl">24dp</dimen>
+    <!-- Corner scale. Artwork gets a small radius, cards a medium one,
+         buttons and chips are fully round. -->
+    <!--
+        M3 Expressive corner scale. These mirror the library's own shape tokens
+        (4 / 8 / 12 / 16 / 20 / 28 / 32 / 48) so anything hand-sized here lines up
+        with what the expressive component defaults already use.
+    -->
+    <dimen name="corner_xs">4dp</dimen>
+    <dimen name="corner_sm">8dp</dimen>
+    <dimen name="corner_md">12dp</dimen>
+    <dimen name="corner_lg">16dp</dimen>
+    <dimen name="corner_lg_plus">20dp</dimen>
+    <dimen name="corner_xl">28dp</dimen>
+    <dimen name="corner_xl_plus">32dp</dimen>
+    <dimen name="corner_xxl">48dp</dimen>
+    <dimen name="corner_full">100dp</dimen>
 
-    <!-- Shared corner radius scale -->
-    <dimen name="corner_radius_small">8dp</dimen>
-    <dimen name="corner_radius_medium">12dp</dimen>
-    <dimen name="corner_radius_large">16dp</dimen>
-    <dimen name="corner_radius_full">30dp</dimen>
+    <!-- Wavy progress indicator: the M3 Expressive defaults, named so the custom
+         time bar and the mini player share one source -->
+    <dimen name="wave_amplitude">3dp</dimen>
+    <dimen name="wave_wavelength">16dp</dimen>
+
+    <!-- Carousel page dots: a quiet dot, a pill for the current page -->
+    <dimen name="dot_size">6dp</dimen>
+    <dimen name="dot_active_width">20dp</dimen>
+    <dimen name="dot_gap">6dp</dimen>
+
+    <!-- Horizontal rhythm shared by headers and list content -->
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="section_gap">24dp</dimen>
+    <dimen name="list_item_cover">56dp</dimen>
+    <dimen name="list_item_cover_small">48dp</dimen>
 </resources>

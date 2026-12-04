@@ -11,8 +11,10 @@
         android:layout_gravity="end"
         android:background="@drawable/fast_scrollbar_bubble"
         android:gravity="center"
+        android:fontFamily="@font/inter"
         android:textColor="?attr/colorOnPrimary"
-        android:textSize="48sp"
+        android:textFontWeight="700"
+        android:textSize="22sp"
         android:visibility="visible"
         tools:text="A" />
 

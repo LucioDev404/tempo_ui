@@ -68,16 +68,11 @@
 
     <Button
         android:id="@+id/podcast_play_button"
-        style="@style/Widget.Material3.Button.TonalButton.Icon"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        style="@style/Widget.Tempo.Button.TonalIcon"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="12dp"
-        android:insetLeft="0dp"
-        android:insetTop="0dp"
-        android:insetRight="0dp"
-        android:insetBottom="0dp"
-        app:cornerRadius="30dp"
         app:icon="@drawable/ic_play"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -97,7 +92,7 @@
 
     <Button
         android:id="@+id/podcast_more_button"
-        style="@style/Widget.Material3.Button.IconButton"
+        style="@style/Widget.Tempo.Button.TonalIcon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
@@ -108,7 +103,7 @@
 
     <Button
         android:id="@+id/podcast_download_request_button"
-        style="@style/Widget.Material3.Button.IconButton"
+        style="@style/Widget.Tempo.Button.TonalIcon"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"

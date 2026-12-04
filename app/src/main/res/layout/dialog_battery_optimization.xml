@@ -5,6 +5,7 @@
 
     <TextView
         android:id="@+id/battery_optimization_primary"
+        style="@style/BodyMedium"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
@@ -15,6 +16,8 @@
 
     <TextView
         android:id="@+id/battery_optimization_secondary"
+        style="@style/BodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"

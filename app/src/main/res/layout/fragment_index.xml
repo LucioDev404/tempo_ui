@@ -25,20 +25,20 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/index_info_sector"
                 android:layout_width="match_parent"
-                android:layout_height="172dp"
+                android:layout_height="108dp"
                 android:background="?attr/colorSurface"
                 android:clipChildren="false"
                 app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
 
                 <TextView
                     android:id="@+id/index_title_label"
-                    style="@style/TitleLarge"
+                    style="@style/HeadlineLarge"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:paddingStart="16dp"
-                    android:paddingTop="16dp"
+                    android:paddingTop="8dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="24dp"
+                    android:paddingBottom="12dp"
                     android:text="@string/label_placeholder"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"

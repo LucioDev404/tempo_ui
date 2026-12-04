@@ -21,7 +21,7 @@ import com.cappielloantonio.tempo.App;
 import com.cappielloantonio.tempo.R;
 import com.cappielloantonio.tempo.util.Preferences;
 import com.cappielloantonio.tempo.util.Util;
-import com.google.android.material.elevation.SurfaceColors;
+import com.google.android.material.color.MaterialColors;
 
 import java.util.Map;
 
@@ -46,7 +46,7 @@ public class CustomGlideRequest {
 
     public static RequestOptions createRequestOptions(Context context, String item, ResourceType type) {
         return new RequestOptions()
-                .placeholder(new ColorDrawable(SurfaceColors.SURFACE_5.getColor(context)))
+                .placeholder(new ColorDrawable(getPlaceholderSurfaceColor(context)))
                 .fallback(getPlaceholder(context, type))
                 .error(getPlaceholder(context, type))
                 .diskCacheStrategy(DEFAULT_DISK_CACHE_STRATEGY)
@@ -75,8 +75,17 @@ public class CustomGlideRequest {
                 return AppCompatResources.getDrawable(context, R.drawable.ic_placeholder_song);
             default:
             case Unknown:
-                return new ColorDrawable(SurfaceColors.SURFACE_5.getColor(context));
+                return new ColorDrawable(getPlaceholderSurfaceColor(context));
         }
+    }
+
+    /**
+     * Neutral grey behind artwork while it loads. Reading the theme surface
+     * container keeps the placeholder flat instead of tinting it with the
+     * accent colour the way the old elevation-based surface did.
+     */
+    private static int getPlaceholderSurfaceColor(Context context) {
+        return MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurfaceContainerHigh, 0xFF1C1C1C);
     }
 
     public static String createUrl(String item, int size) {

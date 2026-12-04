@@ -22,7 +22,7 @@ import com.cappielloantonio.tempo.service.MediaService;
 import com.cappielloantonio.tempo.ui.dialog.BatteryOptimizationDialog;
 import com.cappielloantonio.tempo.util.Flavors;
 import com.cappielloantonio.tempo.util.Preferences;
-import com.google.android.material.elevation.SurfaceColors;
+import com.google.android.material.color.MaterialColors;
 import com.google.common.util.concurrent.ListenableFuture;
 
 @UnstableApi
@@ -106,7 +106,10 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     private void setNavigationBarColor() {
-        getWindow().setNavigationBarColor(SurfaceColors.getColorForElevation(this, 8));
-        getWindow().setStatusBarColor(SurfaceColors.getColorForElevation(this, 0));
+        // System bars match the canvas. Elevation-based surfaces would tint them
+        // with the accent colour, which reads as green haze on a near-black app.
+        int surface = MaterialColors.getColor(getWindow().getDecorView(), com.google.android.material.R.attr.colorSurface);
+        getWindow().setNavigationBarColor(surface);
+        getWindow().setStatusBarColor(surface);
     }
 }

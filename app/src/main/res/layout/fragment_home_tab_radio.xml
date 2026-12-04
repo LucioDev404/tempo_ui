@@ -21,14 +21,14 @@
 
             <TextView
                 android:id="@+id/internet_radio_station_pre_text_view"
-                style="@style/TitleMedium"
+                style="@style/EyebrowLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="16dp"
                 android:text="@string/home_subtitle_new_internet_radio_station"
-                android:textAllCaps="true" />
+                android:letterSpacing="0.08" />
 
             <TextView
                 android:id="@+id/internet_radio_station_title_text_view"

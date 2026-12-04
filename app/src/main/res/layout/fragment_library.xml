@@ -89,7 +89,7 @@
 
                     <TextView
                         android:id="@+id/album_catalogue_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="8dp"
@@ -143,7 +143,7 @@
 
                     <TextView
                         android:id="@+id/artist_catalogue_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="8dp"
@@ -197,7 +197,7 @@
 
                     <TextView
                         android:id="@+id/genre_catalogue_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="8dp"
@@ -248,7 +248,7 @@
 
                     <TextView
                         android:id="@+id/playlist_catalogue_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="8dp"

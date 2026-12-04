@@ -13,6 +13,7 @@ import androidx.annotation.OptIn;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
@@ -33,7 +34,7 @@ import com.cappielloantonio.tempo.util.Constants;
 import com.cappielloantonio.tempo.util.MusicUtil;
 import com.cappielloantonio.tempo.util.Preferences;
 import com.cappielloantonio.tempo.viewmodel.PlayerBottomSheetViewModel;
-import com.google.android.material.elevation.SurfaceColors;
+import com.google.android.material.color.MaterialColors;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
 
@@ -87,7 +88,11 @@ public class PlayerBottomSheetFragment extends Fragment {
     }
 
     private void customizeBottomSheetBackground() {
-        bind.playerHeaderLayout.getRoot().setBackgroundColor(SurfaceColors.getColorForElevation(requireContext(), 8));
+        // A flat grey one step above the canvas. Reading the theme surface keeps the
+        // mini player neutral instead of tinting it with the accent colour.
+        bind.playerHeaderLayout.getRoot().setBackgroundColor(
+                MaterialColors.getColor(bind.playerHeaderLayout.getRoot(), com.google.android.material.R.attr.colorSurfaceContainerHigh)
+        );
     }
 
     private void customizeBottomSheetAction() {
@@ -123,7 +128,7 @@ public class PlayerBottomSheetFragment extends Fragment {
         defineProgressBarHandler(mediaBrowser);
         setMediaControllerUI(mediaBrowser);
         setMetadata(mediaBrowser.getMediaMetadata());
-        setContentDuration(mediaBrowser.getContentDuration());
+        setContentDuration(mediaBrowser.getDuration());
         setPlayingState(mediaBrowser.isPlaying());
         setHeaderMediaController();
         setHeaderNextButtonState(mediaBrowser.hasNextMediaItem());
@@ -133,13 +138,14 @@ public class PlayerBottomSheetFragment extends Fragment {
             public void onMediaMetadataChanged(@NonNull MediaMetadata mediaMetadata) {
                 setMediaControllerUI(mediaBrowser);
                 setMetadata(mediaMetadata);
-                setContentDuration(mediaBrowser.getContentDuration());
+                setContentDuration(mediaBrowser.getDuration());
             }
 
             @Override
             public void onIsPlayingChanged(boolean isPlaying) {
                 setPlayingState(isPlaying);
             }
+
 
             @Override
             public void onSkipSilenceEnabledChanged(boolean skipSilenceEnabled) {
@@ -149,6 +155,12 @@ public class PlayerBottomSheetFragment extends Fragment {
             @Override
             public void onEvents(Player player, Player.Events events) {
                 setHeaderNextButtonState(mediaBrowser.hasNextMediaItem());
+                // Keep the progress scale in step with the item that is actually playing.
+                if (events.contains(Player.EVENT_TIMELINE_CHANGED)
+                        || events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION)
+                        || events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED)) {
+                    setContentDuration(player.getDuration());
+                }
             }
         });
     }
@@ -192,12 +204,16 @@ public class PlayerBottomSheetFragment extends Fragment {
     }
 
     private void setContentDuration(long duration) {
+        // A MediaBrowser reports C.TIME_UNSET from getContentDuration(), and casting that
+        // sentinel to int overflows into a huge positive max, which pinned the bar at zero.
+        // Guard the unset/zero cases so the indicator only takes a sane scale.
+        if (duration == C.TIME_UNSET || duration <= 0) return;
         bind.playerHeaderLayout.playerHeaderSeekBar.setMax((int) (duration / 1000));
     }
 
     private void setProgress(MediaBrowser mediaBrowser) {
         if (bind != null)
-            bind.playerHeaderLayout.playerHeaderSeekBar.setProgress((int) (mediaBrowser.getCurrentPosition() / 1000), true);
+            bind.playerHeaderLayout.playerHeaderSeekBar.setProgressCompat((int) (mediaBrowser.getCurrentPosition() / 1000), true);
     }
 
     private void setPlayingState(boolean isPlaying) {

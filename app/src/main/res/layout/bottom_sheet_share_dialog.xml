@@ -71,9 +71,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/share_bottom_sheet_copy_link" />
 
@@ -84,9 +86,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/share_bottom_sheet_update" />
 
@@ -97,9 +101,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/share_bottom_sheet_delete" />
     </LinearLayout>

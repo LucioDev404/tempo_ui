@@ -44,7 +44,7 @@
 
                 <TextView
                     android:id="@+id/podcast_channel_description_text_view"
-                    style="@style/TitleMedium"
+                    style="@style/BodyMedium"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:paddingStart="16dp"
@@ -79,16 +79,11 @@
 
                 <Button
                     android:id="@+id/podcast_episodes_filter_image_view"
-                    style="@style/Widget.Material3.Button.TonalButton.Icon"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
+                    style="@style/Widget.Tempo.Button.TonalIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    app:cornerRadius="30dp"
                     app:icon="@drawable/ic_filter_list"
                     app:layout_constraintBottom_toBottomOf="@+id/podcast_episodes_section_label"
                     app:layout_constraintEnd_toEndOf="parent"

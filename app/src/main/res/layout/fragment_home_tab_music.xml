@@ -137,7 +137,7 @@
 
                 <TextView
                     android:id="@+id/discovery_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -149,10 +149,21 @@
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/discover_song_view_pager"
                 android:layout_width="match_parent"
-                android:layout_height="212dp"
+                android:layout_height="224dp"
                 android:clipToPadding="false"
+                android:paddingStart="8dp"
                 android:paddingTop="8dp"
-                android:paddingBottom="16dp" />
+                android:paddingEnd="8dp" />
+
+            <!--  Page dots, filled in from the fragment once the sample loads  -->
+            <LinearLayout
+                android:id="@+id/discover_song_dots_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingTop="12dp"
+                android:paddingBottom="4dp" />
         </LinearLayout>
 
         <!--  Similar tracks -->
@@ -166,14 +177,13 @@
 
             <TextView
                 android:id="@+id/similar_tracks_pre_text_view"
-                style="@style/TitleMedium"
+                style="@style/EyebrowLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="16dp"
-                android:text="@string/home_subtitle_made_for_you"
-                android:textAllCaps="true" />
+                android:text="@string/home_subtitle_made_for_you" />
 
             <TextView
                 android:id="@+id/similar_tracks_text_view_refreshable"
@@ -208,14 +218,14 @@
 
             <TextView
                 android:id="@+id/most_streamed_song_pre_text_view"
-                style="@style/TitleMedium"
+                style="@style/EyebrowLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="16dp"
                 android:text="@string/home_subtitle_best_of"
-                android:textAllCaps="true" />
+                android:letterSpacing="0.08" />
 
             <TextView
                 android:id="@+id/best_of_artist_text_view_refreshable"
@@ -292,14 +302,14 @@
 
             <TextView
                 android:id="@+id/grid_tracks_pre_text_view"
-                style="@style/TitleMedium"
+                style="@style/EyebrowLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="16dp"
                 android:paddingTop="16dp"
                 android:paddingEnd="16dp"
                 android:text="@string/home_title_last_week"
-                android:textAllCaps="true" />
+                android:letterSpacing="0.08" />
 
             <TextView
                 android:id="@+id/grid_tracks_text_view"
@@ -363,7 +373,7 @@
 
                 <TextView
                     android:id="@+id/starred_tracks_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -412,7 +422,7 @@
 
                 <TextView
                     android:id="@+id/starred_albums_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -461,7 +471,7 @@
 
                 <TextView
                     android:id="@+id/starred_artists_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -591,7 +601,7 @@
 
                 <TextView
                     android:id="@+id/most_played_albums_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -644,7 +654,7 @@
 
                 <TextView
                     android:id="@+id/recently_played_albums_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -698,7 +708,7 @@
 
                 <TextView
                     android:id="@+id/recently_added_albums_text_view_clickable"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingStart="8dp"
@@ -782,7 +792,7 @@
 
         <Button
             android:id="@+id/home_sector_rearrangement_button"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/Widget.Tempo.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"

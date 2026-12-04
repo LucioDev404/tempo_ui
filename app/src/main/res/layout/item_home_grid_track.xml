@@ -5,7 +5,7 @@
 
     <ImageView
         android:id="@+id/track_cover_image_view"
-        android:layout_width="156dp"
-        android:layout_height="156dp"
+        android:layout_width="152dp"
+        android:layout_height="152dp"
         android:layout_gravity="center" />
 </com.cappielloantonio.tempo.helper.recyclerview.SquareLayout>

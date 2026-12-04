@@ -30,11 +30,12 @@
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navigation"
+            style="@style/Widget.Tempo.BottomNavigationView"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="64dp"
             android:layout_gravity="bottom"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="4dp"
             android:visibility="gone"
             app:menu="@menu/bottom_nav_menu" />
 
@@ -47,6 +48,6 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="@string/activity_info_offline_mode"
-        android:textSize="6sp"
+        android:textSize="11sp"
         android:visibility="gone" />
 </LinearLayout>

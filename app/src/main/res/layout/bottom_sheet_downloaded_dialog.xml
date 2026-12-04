@@ -8,9 +8,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/screen_margin"
         android:paddingTop="12dp"
-        android:paddingEnd="20dp">
+        android:paddingEnd="@dimen/screen_margin">
 
         <!-- Header -->
         <ImageView
@@ -74,9 +74,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/downloaded_bottom_sheet_shuffle" />
 
@@ -87,9 +89,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/downloaded_bottom_sheet_play_next" />
 
@@ -100,9 +104,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/downloaded_bottom_sheet_add_to_queue" />
 
@@ -113,9 +119,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/downloaded_bottom_sheet_remove_all" />
     </LinearLayout>

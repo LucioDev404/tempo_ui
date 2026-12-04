@@ -31,14 +31,14 @@
 
                 <TextView
                     android:id="@+id/podcast_channels_pre_text_view"
-                    style="@style/TitleMedium"
+                    style="@style/EyebrowLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="16dp"
                     android:paddingTop="16dp"
                     android:paddingEnd="16dp"
                     android:text="@string/home_subtitle_new_podcast_channel"
-                    android:textAllCaps="true" />
+                    android:letterSpacing="0.08" />
 
                 <!--  Label and button  -->
                 <LinearLayout
@@ -57,7 +57,7 @@
 
                     <TextView
                         android:id="@+id/podcast_channels_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="8dp"

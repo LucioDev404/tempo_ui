@@ -85,7 +85,7 @@
 
             <TextView
                 android:id="@+id/shuffle_downloaded_text_view_clickable"
-                style="@style/TitleMedium"
+                style="@style/TextLink"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/download_shuffle_all_subtitle"

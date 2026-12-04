@@ -1,84 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Spotify-inspired light theme -->
-    <color name="md_theme_light_primary">#1DB954</color>
-    <color name="md_theme_light_onPrimary">#000000</color>
-    <color name="md_theme_light_primaryContainer">#A8F2B5</color>
+    <!--
+        Tempo palette.
+
+        Dark is the signature theme: near-black surfaces (#121212) with a single
+        saturated green accent, the way a music player should feel. The light
+        theme is a clean white counterpart, not a washed-out dark one.
+
+        Token names follow Material 3 so every component picks them up for free.
+    -->
+
+    <!-- Brand -->
+    <color name="brand_green">#1ED760</color>
+    <color name="brand_green_pressed">#1AA34A</color>
+    <color name="brand_green_deep">#0E7C36</color>
+    <color name="brand_black">#121212</color>
+
+    <!-- Light theme -->
+    <color name="md_theme_light_primary">#0E7C36</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#C6F6D5</color>
     <color name="md_theme_light_onPrimaryContainer">#00210C</color>
-    <color name="md_theme_light_secondary">#2E5C3A</color>
+    <color name="md_theme_light_secondary">#3F6B51</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="md_theme_light_secondaryContainer">#D2EBD3</color>
-    <color name="md_theme_light_onSecondaryContainer">#0F2914</color>
-    <color name="md_theme_light_tertiary">#5B5B5B</color>
+    <color name="md_theme_light_secondaryContainer">#DCF2E3</color>
+    <color name="md_theme_light_onSecondaryContainer">#0A2E17</color>
+    <color name="md_theme_light_tertiary">#2F6B4F</color>
     <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_tertiaryContainer">#E6E6E6</color>
-    <color name="md_theme_light_onTertiaryContainer">#1A1A1A</color>
-    <color name="md_theme_light_error">#E91429</color>
-    <color name="md_theme_light_errorContainer">#F9DEDC</color>
+    <color name="md_theme_light_tertiaryContainer">#D3EFDD</color>
+    <color name="md_theme_light_onTertiaryContainer">#00210C</color>
+    <color name="md_theme_light_error">#B3261E</color>
     <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_errorContainer">#F9DEDC</color>
     <color name="md_theme_light_onErrorContainer">#410E0B</color>
+
     <color name="md_theme_light_background">#FFFFFF</color>
     <color name="md_theme_light_onBackground">#121212</color>
     <color name="md_theme_light_surface">#FFFFFF</color>
     <color name="md_theme_light_onSurface">#121212</color>
-    <color name="md_theme_light_surfaceVariant">#F1F1F1</color>
-    <color name="md_theme_light_onSurfaceVariant">#5E5E5E</color>
-    <color name="md_theme_light_outline">#8A8A8A</color>
-    <color name="md_theme_light_outlineVariant">#DDDDDD</color>
-    <color name="md_theme_light_inverseOnSurface">#F2F2F2</color>
-    <color name="md_theme_light_inverseSurface">#2A2A2A</color>
-    <color name="md_theme_light_primaryInverse">#1DB954</color>
+    <color name="md_theme_light_surfaceVariant">#F0F0F0</color>
+    <color name="md_theme_light_onSurfaceVariant">#5C5C5C</color>
     <color name="md_theme_light_surfaceContainerLowest">#FFFFFF</color>
-    <color name="md_theme_light_surfaceContainerLow">#F7F7F7</color>
-    <color name="md_theme_light_surfaceContainer">#F2F2F2</color>
-    <color name="md_theme_light_surfaceContainerHigh">#ECECEC</color>
-    <color name="md_theme_light_surfaceContainerHighest">#E6E6E6</color>
+    <color name="md_theme_light_surfaceContainerLow">#FAFAFA</color>
+    <color name="md_theme_light_surfaceContainer">#F5F5F5</color>
+    <color name="md_theme_light_surfaceContainerHigh">#EFEFEF</color>
+    <color name="md_theme_light_surfaceContainerHighest">#E9E9E9</color>
+    <color name="md_theme_light_surfaceBright">#FFFFFF</color>
+    <color name="md_theme_light_surfaceDim">#E4E4E4</color>
+    <color name="md_theme_light_outline">#C4C4C4</color>
+    <color name="md_theme_light_outlineVariant">#E4E4E4</color>
+    <color name="md_theme_light_inverseSurface">#1E1E1E</color>
+    <color name="md_theme_light_inverseOnSurface">#F5F5F5</color>
+    <color name="md_theme_light_primaryInverse">#1ED760</color>
+    <color name="md_theme_light_scrim">#000000</color>
 
-    <!-- Spotify-inspired dark theme -->
-    <color name="md_theme_dark_primary">#1DB954</color>
-    <color name="md_theme_dark_onPrimary">#000000</color>
-    <color name="md_theme_dark_primaryContainer">#169C46</color>
-    <color name="md_theme_dark_onPrimaryContainer">#FFFFFF</color>
-    <color name="md_theme_dark_secondary">#1ED760</color>
-    <color name="md_theme_dark_onSecondary">#000000</color>
-    <color name="md_theme_dark_secondaryContainer">#0E3A22</color>
-    <color name="md_theme_dark_onSecondaryContainer">#9FE8B4</color>
-    <color name="md_theme_dark_tertiary">#B3B3B3</color>
-    <color name="md_theme_dark_onTertiary">#121212</color>
-    <color name="md_theme_dark_tertiaryContainer">#333333</color>
-    <color name="md_theme_dark_onTertiaryContainer">#E6E6E6</color>
-    <color name="md_theme_dark_error">#E91429</color>
-    <color name="md_theme_dark_errorContainer">#8C1D18</color>
-    <color name="md_theme_dark_onError">#FFFFFF</color>
-    <color name="md_theme_dark_onErrorContainer">#F9DEDC</color>
-    <color name="md_theme_dark_background">#121212</color>
-    <color name="md_theme_dark_onBackground">#FFFFFF</color>
-    <color name="md_theme_dark_surface">#121212</color>
-    <color name="md_theme_dark_onSurface">#FFFFFF</color>
-    <color name="md_theme_dark_surfaceVariant">#181818</color>
-    <color name="md_theme_dark_onSurfaceVariant">#B3B3B3</color>
-    <color name="md_theme_dark_outline">#727272</color>
-    <color name="md_theme_dark_outlineVariant">#3E3E3E</color>
-    <color name="md_theme_dark_inverseOnSurface">#121212</color>
-    <color name="md_theme_dark_inverseSurface">#E6E6E6</color>
-    <color name="md_theme_dark_primaryInverse">#1DB954</color>
-    <color name="md_theme_dark_surfaceContainerLowest">#0D0D0D</color>
-    <color name="md_theme_dark_surfaceContainerLow">#141414</color>
-    <color name="md_theme_dark_surfaceContainer">#181818</color>
-    <color name="md_theme_dark_surfaceContainerHigh">#282828</color>
-    <color name="md_theme_dark_surfaceContainerHighest">#333333</color>
-
-    <!-- Shared component colors (light values; overridden in values-night) -->
-    <color name="gradientTitleColor">#FFFFFF</color>
-    <color name="gradientSubtitleColor">#BFBFBF</color>
+    <!-- Legacy semantic colors kept so existing views and icons keep resolving -->
     <color name="titleTextColor">#121212</color>
-    <color name="subtitleTextColor">#5E5E5E</color>
-    <color name="dividerColor">#DDDDDD</color>
+    <color name="subtitleTextColor">#5C5C5C</color>
+    <color name="dividerColor">#EBEBEB</color>
     <color name="white">#FFFFFF</color>
-
+    <color name="gradientTitleColor">#FFFFFF</color>
+    <color name="gradientSubtitleColor">#D6D6D6</color>
     <color name="lyricsTextColor">#121212</color>
     <color name="shadowsLyricsTextColor">#B4B4B4</color>
-
-    <color name="searchPlaceholderColor">#5E5E5E</color>
+    <color name="searchPlaceholderColor">#5C5C5C</color>
     <color name="searchColor">#121212</color>
+
+    <!-- Mini player sits one step above the canvas so it reads as a surface -->
+    <color name="mini_player_surface">#F2F2F2</color>
+
+    <!-- Accent used by the now playing screen and section links -->
+    <color name="accentGreen">#0E7C36</color>
+    <color name="seekBarUnplayed">#DCDCDC</color>
 </resources>

@@ -9,13 +9,17 @@
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appbar"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/appbar_header_height">
+        android:layout_height="@dimen/appbar_header_height"
+        android:background="?attr/colorSurface"
+        app:elevation="0dp">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
             android:id="@+id/collapsing_toolbar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:expandedTitleMarginStart="@dimen/activity_margin_content"
+            app:expandedTitleMarginStart="@dimen/screen_margin"
+            app:collapsedTitleTextAppearance="@style/HeadlineSmall"
+            app:expandedTitleTextAppearance="@style/DisplayMedium"
             app:contentScrim="?attr/colorSurface"
             app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
 
@@ -56,55 +60,39 @@
             android:paddingTop="18dp"
             android:paddingBottom="@dimen/global_padding_bottom">
 
-            <View
-                android:id="@+id/upper_button_divider"
-                style="@style/Divider"
-                android:layout_marginStart="18dp"
-                android:layout_marginEnd="18dp" />
-
             <LinearLayout
                 android:id="@+id/album_page_button_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingTop="4dp"
+                android:paddingStart="@dimen/screen_margin"
+                android:paddingEnd="@dimen/screen_margin"
+                android:paddingTop="12dp"
                 android:paddingBottom="4dp">
 
                 <Button
                     android:id="@+id/artist_page_shuffle_button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:padding="10dp"
-                    android:text="@string/artist_page_shuffle_button"
-                    android:textAllCaps="false"
+                    style="@style/Widget.Tempo.Button.Play"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:text=""
                     app:icon="@drawable/ic_shuffle"
-                    app:iconGravity="textStart"
-                    app:iconPadding="18dp" />
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp" />
 
                 <Button
                     android:id="@+id/artist_page_radio_button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="16dp"
-                    android:layout_weight="1"
-                    android:padding="10dp"
+                    style="@style/Widget.Tempo.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="12dp"
                     android:text="@string/artist_page_radio_button"
-                    android:textAllCaps="false"
                     app:icon="@drawable/ic_feed"
                     app:iconGravity="textStart"
-                    app:iconPadding="18dp" />
+                    app:iconPadding="8dp"
+                    app:iconTint="?attr/colorOnSurface" />
             </LinearLayout>
-
-            <View
-                android:id="@+id/bottom_button_divider"
-                style="@style/Divider"
-                android:layout_marginStart="18dp"
-                android:layout_marginEnd="18dp"
-                android:layout_marginBottom="12dp" />
 
             <LinearLayout
                 android:id="@+id/artist_page_bio_sector"
@@ -113,7 +101,7 @@
                 android:orientation="vertical"
                 android:paddingBottom="22dp"
                 android:visibility="gone"
-                tools:visibility="visible">>
+                tools:visibility="visible">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -131,7 +119,7 @@
 
                     <TextView
                         android:id="@+id/bio_more_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingEnd="16dp"
@@ -140,7 +128,7 @@
 
                 <TextView
                     android:id="@+id/bio_text_view"
-                    style="@style/TitleMedium"
+                    style="@style/BodyMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:paddingStart="16dp"
@@ -157,7 +145,7 @@
                 android:orientation="vertical"
                 android:paddingBottom="22dp"
                 android:visibility="gone"
-                tools:visibility="visible">>
+                tools:visibility="visible">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -175,7 +163,7 @@
 
                     <TextView
                         android:id="@+id/most_streamed_song_text_view_clickable"
-                        style="@style/TitleMedium"
+                        style="@style/TextLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingEnd="16dp"

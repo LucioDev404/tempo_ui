@@ -1,91 +1,151 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        Type scale.
+
+        Inter stays the typeface. What changes is the contrast inside the scale:
+        big, tight, heavy titles against small, quiet, grey metadata. That gap is
+        most of what makes a music app feel like a music app.
+    -->
+
     <style name="InterFontFamily">
         <item name="android:fontFamily">@font/inter</item>
     </style>
 
-    <style name="BaseTextAppearance" parent="InterFontFamily">
+    <!-- Display -->
+    <style name="DisplayLarge" parent="InterFontFamily">
+        <item name="android:textSize">40sp</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:letterSpacing">-0.02</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <!-- Headlines (screen titles) -->
-    <style name="HeadlineLarge" parent="BaseTextAppearance">
-        <item name="android:textSize">28sp</item>
-        <item name="android:textFontWeight">700</item>
-        <item name="android:letterSpacing">-0.01</item>
+    <style name="DisplayMedium" parent="InterFontFamily">
+        <item name="android:textSize">34sp</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="HeadlineMedium" parent="BaseTextAppearance">
-        <item name="android:textSize">24sp</item>
-        <item name="android:textFontWeight">700</item>
-        <item name="android:letterSpacing">-0.01</item>
+    <style name="DisplaySmall" parent="InterFontFamily">
+        <item name="android:textSize">30sp</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="HeadlineSmall" parent="BaseTextAppearance">
+    <!-- Headlines -->
+    <style name="HeadlineLarge" parent="InterFontFamily">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="HeadlineMedium" parent="InterFontFamily">
         <item name="android:textSize">22sp</item>
         <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <!-- Titles -->
-    <style name="TitleLarge" parent="BaseTextAppearance">
-        <item name="android:textSize">22sp</item>
-        <item name="android:textFontWeight">700</item>
-    </style>
-
-    <style name="TitleMedium" parent="BaseTextAppearance">
-        <item name="android:textSize">15sp</item>
-        <item name="android:textFontWeight">500</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-    </style>
-
-    <style name="TitleSmall" parent="BaseTextAppearance">
-        <item name="android:textSize">13sp</item>
-        <item name="android:textFontWeight">500</item>
-        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
-    </style>
-
-    <!-- Labels -->
-    <style name="LabelExtraLarge" parent="BaseTextAppearance">
+    <style name="HeadlineSmall" parent="InterFontFamily">
         <item name="android:textSize">20sp</item>
         <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="LabelLarge" parent="BaseTextAppearance">
-        <item name="android:textSize">16sp</item>
+    <!-- Titles: section headers are the loudest thing on a scrolling screen -->
+    <style name="TitleLarge" parent="InterFontFamily">
+        <item name="android:textSize">20sp</item>
         <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="LabelMedium" parent="BaseTextAppearance">
-        <item name="android:textSize">14sp</item>
+    <style name="TitleMedium" parent="InterFontFamily">
+        <item name="android:textSize">13sp</item>
         <item name="android:textFontWeight">500</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="LabelSmall" parent="BaseTextAppearance">
+    <style name="TitleSmall" parent="InterFontFamily">
         <item name="android:textSize">12sp</item>
         <item name="android:textFontWeight">400</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="LabelExtraSmall" parent="BaseTextAppearance">
-        <item name="android:textSize">10sp</item>
+    <!-- Labels -->
+    <style name="LabelExtraLarge" parent="InterFontFamily">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textFontWeight">800</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="LabelLarge" parent="InterFontFamily">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="LabelMedium" parent="InterFontFamily">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textFontWeight">500</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="LabelSmall" parent="InterFontFamily">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textFontWeight">400</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="LabelExtraSmall" parent="InterFontFamily">
+        <item name="android:textSize">11sp</item>
         <item name="android:textFontWeight">400</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <!-- Body -->
-    <style name="BodyLarge" parent="BaseTextAppearance">
-        <item name="android:textSize">16sp</item>
-        <item name="android:textFontWeight">400</item>
+    <style name="BodyLarge" parent="InterFontFamily">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textFontWeight">600</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="BodyMedium" parent="BaseTextAppearance">
+    <style name="BodyMedium" parent="InterFontFamily">
         <item name="android:textSize">14sp</item>
-        <item name="android:textFontWeight">500</item>
+        <item name="android:textFontWeight">400</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
-    <style name="BodySmall" parent="BaseTextAppearance">
+    <style name="BodySmall" parent="InterFontFamily">
         <item name="android:textSize">12sp</item>
         <item name="android:textFontWeight">400</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!--
+        Small caps eyebrow that sits above a section title. Spotify uses these to
+        add rhythm without adding weight.
+    -->
+    <style name="EyebrowLabel" parent="InterFontFamily">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Green "see all" / "shuffle" link that trails a section header -->
+    <style name="TextLink" parent="InterFontFamily">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 </resources>

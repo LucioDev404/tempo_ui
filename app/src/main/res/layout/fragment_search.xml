@@ -16,7 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingTop="64dp"
+            android:paddingTop="72dp"
             android:paddingBottom="@dimen/global_padding_bottom">
 
             <!--  Artist  -->
@@ -118,11 +118,8 @@
 
         <com.google.android.material.search.SearchBar
             android:id="@+id/search_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/search_hint">
-
-        </com.google.android.material.search.SearchBar>
+            style="@style/Widget.Tempo.SearchBar"
+            android:hint="@string/search_hint" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.material.search.SearchView

@@ -28,7 +28,7 @@
 
                 <TextView
                     android:id="@+id/player_clean_queue_button"
-                    style="@style/TitleMedium"
+                    style="@style/TextLink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"

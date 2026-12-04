@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Current page: a short pill, the way a carousel reads its position at a glance -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/corner_full" />
+    <solid android:color="?attr/colorPrimary" />
+    <size
+        android:width="20dp"
+        android:height="6dp" />
+</shape>

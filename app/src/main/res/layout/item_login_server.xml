@@ -2,8 +2,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
     android:clipChildren="false"
-    android:foreground="?attr/selectableItemBackground">
+    android:paddingVertical="4dp">
 
     <TextView
         android:id="@+id/server_name_text_view"

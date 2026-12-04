@@ -8,15 +8,15 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/screen_margin"
         android:paddingTop="12dp"
-        android:paddingEnd="20dp">
+        android:paddingEnd="@dimen/screen_margin">
 
         <!-- Header -->
         <ImageView
             android:id="@+id/album_cover_image_view"
-            android:layout_width="54dp"
-            android:layout_height="54dp"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
             android:layout_margin="2dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -88,9 +88,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_instant_mix" />
 
@@ -101,9 +103,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_shuffle" />
 
@@ -114,9 +118,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_play_next" />
 
@@ -127,9 +133,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_add_to_queue" />
 
@@ -140,9 +148,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_download_all" />
 
@@ -153,9 +163,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:visibility="gone"
             android:text="@string/album_bottom_sheet_remove_all" />
@@ -167,9 +179,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_go_to_artist" />
 
@@ -180,9 +194,11 @@
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
             android:clickable="true"
-            android:paddingStart="20dp"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/screen_margin"
             android:paddingTop="12dp"
-            android:paddingEnd="20dp"
+            android:paddingEnd="@dimen/screen_margin"
             android:paddingBottom="12dp"
             android:text="@string/album_bottom_sheet_share"
             android:visibility="gone"/>

@@ -8,11 +8,11 @@ import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
@@ -75,6 +75,7 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
     private HomeViewModel homeViewModel;
 
     private DiscoverSongAdapter discoverSongAdapter;
+    private final List<View> discoverSongDots = new ArrayList<>();
     private SimilarTrackAdapter similarMusicAdapter;
     private ArtistAdapter radioArtistAdapter;
     private ArtistAdapter bestOfArtistAdapter;
@@ -322,6 +323,13 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
         discoverSongAdapter = new DiscoverSongAdapter(this);
         bind.discoverSongViewPager.setAdapter(discoverSongAdapter);
         bind.discoverSongViewPager.setOffscreenPageLimit(1);
+        bind.discoverSongViewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                updateDiscoverSongDots(position);
+            }
+        });
+
         homeViewModel.getDiscoverSongSample(getViewLifecycleOwner()).observe(getViewLifecycleOwner(), songs -> {
             MusicUtil.ratingFilter(songs);
 
@@ -332,10 +340,73 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
                     bind.homeDiscoverSector.setVisibility(!songs.isEmpty() ? View.VISIBLE : View.GONE);
 
                 discoverSongAdapter.setItems(songs);
+                if (bind != null) setupDiscoverSongDots(songs.size());
             }
         });
 
-        setSlideViewOffset(bind.discoverSongViewPager, 20, 16);
+        // The card carries its own margin, so the pager insets by the same amount and
+        // every page lands symmetric. The old translation transformer pulled the next
+        // page into the right edge, which read as a clipped card rather than a peek.
+    }
+
+    /**
+     * Builds one dot per page. A single page needs no indicator, so the row hides
+     * itself rather than showing a lone dot that can never move.
+     */
+    private void setupDiscoverSongDots(int count) {
+        if (bind == null) return;
+
+        LinearLayout container = bind.discoverSongDotsContainer;
+        container.removeAllViews();
+        discoverSongDots.clear();
+
+        if (count <= 1) {
+            container.setVisibility(View.GONE);
+            return;
+        }
+
+        container.setVisibility(View.VISIBLE);
+
+        int size = getResources().getDimensionPixelSize(R.dimen.dot_size);
+        int gap = getResources().getDimensionPixelSize(R.dimen.dot_gap);
+
+        for (int i = 0; i < count; i++) {
+            View dot = new View(requireContext());
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+            if (i > 0) params.setMarginStart(gap);
+            dot.setLayoutParams(params);
+            dot.setBackgroundResource(R.drawable.dot_inactive);
+
+            container.addView(dot);
+            discoverSongDots.add(dot);
+        }
+
+        updateDiscoverSongDots(bind.discoverSongViewPager.getCurrentItem());
+    }
+
+    /**
+     * The current page widens into a pill. Only width and background change, so the
+     * dots stay put and the row does not shift as the user swipes.
+     */
+    private void updateDiscoverSongDots(int selected) {
+        int size = getResources().getDimensionPixelSize(R.dimen.dot_size);
+        int activeWidth = getResources().getDimensionPixelSize(R.dimen.dot_active_width);
+
+        for (int i = 0; i < discoverSongDots.size(); i++) {
+            View dot = discoverSongDots.get(i);
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) dot.getLayoutParams();
+
+            if (i == selected) {
+                params.width = activeWidth;
+                dot.setBackgroundResource(R.drawable.dot_active);
+            } else {
+                params.width = size;
+                dot.setBackgroundResource(R.drawable.dot_inactive);
+            }
+
+            dot.setLayoutParams(params);
+        }
     }
 
     private void initSimilarSongView() {
@@ -750,21 +821,6 @@ public class HomeTabMusicFragment extends Fragment implements ClickCallback {
             }
         };
         handler.postDelayed(runnable, 100);
-    }
-
-    private void setSlideViewOffset(ViewPager2 viewPager, float pageOffset, float pageMargin) {
-        viewPager.setPageTransformer((page, position) -> {
-            float myOffset = position * -(2 * pageOffset + pageMargin);
-            if (viewPager.getOrientation() == ViewPager2.ORIENTATION_HORIZONTAL) {
-                if (ViewCompat.getLayoutDirection(viewPager) == ViewCompat.LAYOUT_DIRECTION_RTL) {
-                    page.setTranslationX(-myOffset);
-                } else {
-                    page.setTranslationX(myOffset);
-                }
-            } else {
-                page.setTranslationY(myOffset);
-            }
-        });
     }
 
     public void reorder() {
