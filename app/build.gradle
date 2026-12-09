@@ -9,6 +9,15 @@ def ciSigningEnabled = (System.getenv('CI_KEYSTORE_BASE64') ?: '').length() > 0 
         (System.getenv('CI_KEYSTORE_PASSWORD') ?: '').length() > 0 &&
         (System.getenv('CI_KEY_ALIAS') ?: '').length() > 0
 
+// Release version from the git tag. The release workflow resolves the tag once
+// and exports both values; a local build without them keeps the defaults below.
+def releaseVersionName = System.getenv('RELEASE_VERSION_NAME')
+def releaseVersionCode = System.getenv('RELEASE_VERSION_CODE')
+if ((releaseVersionName == null) != (releaseVersionCode == null)) {
+    throw new GradleException('RELEASE_VERSION_NAME and RELEASE_VERSION_CODE have to be set together')
+}
+def releaseVersionCodeInt = releaseVersionCode == null ? null : releaseVersionCode.toInteger()
+
 android {
     compileSdk 35
     buildToolsVersion = '35.0.0'
@@ -17,8 +26,8 @@ android {
         minSdkVersion 24
         targetSdk 35
 
-        versionCode 26
-        versionName '3.9.0'
+        versionCode releaseVersionCodeInt ?: 26
+        versionName releaseVersionName ?: '3.9.0'
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
 

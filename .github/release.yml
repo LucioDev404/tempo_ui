@@ -1,0 +1,25 @@
+# Categories for the generated release notes. A pull request lands in the first
+# category whose labels it matches; one without a label falls into the last,
+# unfiltered group. Keep the labels aligned with the repository's own.
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: Interface
+      labels:
+        - ui
+        - design
+        - theme
+    - title: Fixes
+      labels:
+        - fix
+        - bug
+    - title: Build and CI
+      labels:
+        - build
+        - ci
+        - release
+    - title: Other changes
+      labels:
+        - "*"
