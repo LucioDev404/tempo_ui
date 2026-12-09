@@ -77,6 +77,12 @@ android {
             minifyEnabled true
             debuggable false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            // Same keystore the debug builds use. When the secrets are absent
+            // (local builds) Gradle leaves the APK unsigned, exactly as before.
+            if (ciSigningEnabled) {
+                signingConfig signingConfigs.ci
+            }
         }
     }
 
