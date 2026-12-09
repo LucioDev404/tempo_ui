@@ -32,10 +32,8 @@
             android:id="@+id/bottom_navigation"
             style="@style/Widget.Tempo.BottomNavigationView"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            android:paddingTop="6dp"
-            android:paddingBottom="4dp"
             android:visibility="gone"
             app:menu="@menu/bottom_nav_menu" />
 

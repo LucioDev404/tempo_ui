@@ -20,6 +20,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.session.MediaBrowser;
 import androidx.media3.session.MediaController;
 import androidx.media3.session.SessionToken;
+import androidx.media3.ui.TimeBar;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.cappielloantonio.tempo.R;
@@ -43,13 +44,19 @@ import java.util.stream.IntStream;
 
 @OptIn(markerClass = UnstableApi.class)
 public class PlayerBottomSheetFragment extends Fragment {
+    /** Delay before the bar re-reads the position after a seek, and the retry that follows it. */
+    private static final long SEEK_SETTLE_SYNC_MS = 250;
+    private static final long SEEK_SETTLE_SYNC_RETRY_MS = 900;
+
     private FragmentPlayerBottomSheetBinding bind;
 
     private PlayerBottomSheetViewModel playerBottomSheetViewModel;
     private ListenableFuture<MediaBrowser> mediaBrowserListenableFuture;
+    private MediaBrowser mediaBrowser;
 
     private Handler progressBarHandler;
     private Runnable progressBarRunnable;
+    private Runnable progressSyncRunnable;
 
     @Nullable
     @Override
@@ -77,6 +84,11 @@ public class PlayerBottomSheetFragment extends Fragment {
 
     @Override
     public void onStop() {
+        if (progressBarHandler != null) {
+            if (progressBarRunnable != null) progressBarHandler.removeCallbacks(progressBarRunnable);
+            if (progressSyncRunnable != null) progressBarHandler.removeCallbacks(progressSyncRunnable);
+        }
+
         releaseMediaBrowser();
         super.onStop();
     }
@@ -125,7 +137,10 @@ public class PlayerBottomSheetFragment extends Fragment {
     }
 
     private void setMediaControllerListener(MediaBrowser mediaBrowser) {
+        this.mediaBrowser = mediaBrowser;
+
         defineProgressBarHandler(mediaBrowser);
+        defineSeekBarHandler(mediaBrowser);
         setMediaControllerUI(mediaBrowser);
         setMetadata(mediaBrowser.getMediaMetadata());
         setContentDuration(mediaBrowser.getDuration());
@@ -204,16 +219,16 @@ public class PlayerBottomSheetFragment extends Fragment {
     }
 
     private void setContentDuration(long duration) {
-        // A MediaBrowser reports C.TIME_UNSET from getContentDuration(), and casting that
-        // sentinel to int overflows into a huge positive max, which pinned the bar at zero.
-        // Guard the unset/zero cases so the indicator only takes a sane scale.
+        // A MediaBrowser reports C.TIME_UNSET before the first item is prepared, and a zero
+        // duration would leave the bar without a scale. Guard the unset/zero cases so the
+        // indicator only takes a sane one.
         if (duration == C.TIME_UNSET || duration <= 0) return;
-        bind.playerHeaderLayout.playerHeaderSeekBar.setMax((int) (duration / 1000));
+        bind.playerHeaderLayout.playerHeaderSeekBar.setDuration(duration);
     }
 
     private void setProgress(MediaBrowser mediaBrowser) {
         if (bind != null)
-            bind.playerHeaderLayout.playerHeaderSeekBar.setProgressCompat((int) (mediaBrowser.getCurrentPosition() / 1000), true);
+            bind.playerHeaderLayout.playerHeaderSeekBar.setPosition(Math.max(0, mediaBrowser.getCurrentPosition()));
     }
 
     private void setPlayingState(boolean isPlaying) {
@@ -277,6 +292,53 @@ public class PlayerBottomSheetFragment extends Fragment {
             setProgress(mediaBrowser);
             progressBarHandler.postDelayed(progressBarRunnable, 1000);
         };
+        progressSyncRunnable = () -> setProgress(mediaBrowser);
+    }
+
+    /**
+     * Feeds a drag on the mini player's bar back into the player.
+     *
+     * <p>The bar is the full player's scrubber, but Media3 seeks from the time bar it binds
+     * itself and the mini player is not a control view, so the seek is wired here. Only the
+     * release seeks, which is what the full player does: the bar draws the finger for the
+     * length of the gesture and the player moves once.
+     */
+    private void defineSeekBarHandler(MediaBrowser mediaBrowser) {
+        bind.playerHeaderLayout.playerHeaderSeekBar.addListener(new TimeBar.OnScrubListener() {
+            @Override
+            public void onScrubStart(@NonNull TimeBar timeBar, long position) {
+                // The bar already draws the finger position; there is nothing to move yet.
+            }
+
+            @Override
+            public void onScrubMove(@NonNull TimeBar timeBar, long position) {
+                // Same as the full player: the seek is committed on release.
+            }
+
+            @Override
+            public void onScrubStop(@NonNull TimeBar timeBar, long position, boolean canceled) {
+                if (!canceled) {
+                    mediaBrowser.seekTo(position);
+                }
+
+                syncProgressWithSeekLanding();
+            }
+        });
+    }
+
+    /**
+     * Re-reads the position once a seek has had the time to land.
+     *
+     * <p>Without it the bar holds the released position until the player reports one, which on
+     * a paused player never happens: the hold expires and the handle snaps back to the time it
+     * showed before the drag.
+     */
+    private void syncProgressWithSeekLanding() {
+        if (progressBarHandler == null || progressSyncRunnable == null) return;
+
+        progressBarHandler.removeCallbacks(progressSyncRunnable);
+        progressBarHandler.postDelayed(progressSyncRunnable, SEEK_SETTLE_SYNC_MS);
+        progressBarHandler.postDelayed(progressSyncRunnable, SEEK_SETTLE_SYNC_RETRY_MS);
     }
 
     private void runProgressBarHandler(boolean isPlaying) {

@@ -1,6 +1,5 @@
 package com.cappielloantonio.tempo.ui.custom;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -15,13 +14,23 @@ import com.cappielloantonio.tempo.R;
  *
  * <p>Track, buffered and played segments all ride the same wave, so the bar reads as
  * one continuous line and only the colour marks the segments. Shared by the full
- * player's scrubber and the mini player's display-only bar, which keeps both at the
- * same speed by construction.
+ * player's scrubber and the mini player's bar, which keeps both at the same speed by
+ * construction.
  */
 public final class WavyProgressRenderer {
 
-    /** Seconds for the wave to travel one full wavelength. */
-    private static final float CYCLE_SECONDS = 0.45f;
+    /**
+     * Seconds for the wave to travel one full wavelength. This is the one speed knob:
+     * the full player's scrubber and the mini player's bar both read it, so they cannot
+     * drift apart.
+     *
+     * <p>At the 16dp wavelength this is 48px on a 3x display, so the crest moves at about
+     * 170px/s and takes roughly six seconds to cross a 1080px bar. The number is chosen
+     * for the character of the motion: calm enough that the eye reads a current rather
+     * than a shimmer, and slow enough that the wave does not pull the eye away from the
+     * played position when the bar is being dragged.
+     */
+    private static final float CYCLE_SECONDS = 0.28f;
 
     /** The amplitude breathes on a slower clock, so the wave reads as live rather than looping. */
     private static final float BREATH_SECONDS = 1.9f;
@@ -30,8 +39,18 @@ public final class WavyProgressRenderer {
     /** Distance over which the wave grows from flat to full amplitude. */
     private static final float RAMP_DP = 8f;
 
-    /** Segment length used to approximate the sine curve, in pixels. */
-    private static final float STEP_PX = 2f;
+    /**
+     * Points used to approximate one wavelength of the sine curve.
+     *
+     * <p>The curve is rebuilt every frame, so this sets the frame cost as much as the
+     * smoothness: at twelve points the chord error stays well under a pixel, below what a
+     * 4dp stroke can show, while the bar stops spending the frame budget on path segments
+     * nobody can see.
+     */
+    private static final int SAMPLES_PER_WAVELENGTH = 12;
+
+    /** Floor for the sample step, so a low-density screen does not over-sample the curve. */
+    private static final float MIN_STEP_PX = 2f;
 
     /**
      * No progress update for this long means paused or buffering, and the wave parks.
@@ -45,11 +64,13 @@ public final class WavyProgressRenderer {
     private final float amplitudePx;
     private final float wavelengthPx;
     private final float rampPx;
+    private final float stepPx;
 
     private float wavePhase;
     private float breathPhase;
 
     private boolean running;
+    private boolean scrubbing;
     private long lastFrameMs;
     private long lastProgressMs;
     private View host;
@@ -79,6 +100,7 @@ public final class WavyProgressRenderer {
         amplitudePx = context.getResources().getDimension(R.dimen.wave_amplitude);
         wavelengthPx = context.getResources().getDimension(R.dimen.wave_wavelength);
         rampPx = RAMP_DP * context.getResources().getDisplayMetrics().density;
+        stepPx = Math.max(MIN_STEP_PX, wavelengthPx / SAMPLES_PER_WAVELENGTH);
     }
 
     private void advance(float deltaSeconds) {
@@ -90,10 +112,17 @@ public final class WavyProgressRenderer {
         return phase > 2 * Math.PI ? phase - (float) (2 * Math.PI) : phase;
     }
 
-    /** Begins the frame loop. Respects the system setting for animations. */
+    /**
+     * Begins the frame loop.
+     *
+     * <p>Deliberately independent of the system animator scale: devices that switch animations
+     * off (a common lab and accessibility setting) would otherwise park the wave as a still
+     * image, and the wave is the indicator, not decoration. The loop is driven by
+     * postOnAnimation, so it follows vsync and stops as soon as the bar leaves the screen.
+     */
     public void start(View host) {
         this.host = host;
-        if (running || !ValueAnimator.areAnimatorsEnabled()) return;
+        if (running || scrubbing) return;
 
         running = true;
         lastFrameMs = SystemClock.uptimeMillis();
@@ -106,23 +135,40 @@ public final class WavyProgressRenderer {
         if (host != null) host.removeCallbacks(frame);
     }
 
+    /**
+     * Parks the wave while a finger is on the bar.
+     *
+     * <p>A scrub is the one moment the bar has to hold still: the handle is what the eye
+     * tracks, and motion underneath it reads as the handle wandering off the finger. The
+     * drag's own redraws keep the handle under the touch, so the loop resumes from the
+     * same phase as soon as the finger lifts.
+     */
+    public void setScrubbing(boolean scrubbing) {
+        this.scrubbing = scrubbing;
+        if (scrubbing) {
+            stop();
+        } else {
+            markProgress();
+        }
+    }
+
     /** Call whenever the position moved, so the wave keeps travelling. */
     public void markProgress() {
         lastProgressMs = SystemClock.uptimeMillis();
-        if (!running && host != null && host.isAttachedToWindow() && host.isShown()) {
+        if (!scrubbing && !running && host != null && host.isAttachedToWindow() && host.isShown()) {
             start(host);
         }
     }
 
     /**
-     * Draws track, buffered and played as one continuous wave, plus the stop indicator
-     * sitting on the line at the far end.
+     * Draws track, buffered and played as one continuous wave, plus the playhead dot at the
+     * played position and the stop indicator sitting on the line at the far end.
      */
     public void draw(Canvas canvas,
                      float left, float right, float centerY, float strokeWidth,
                      float playedFraction, float bufferedFraction,
                      int trackColor, int bufferedColor, int activeColor,
-                     float stopRadius, float stopGap) {
+                     float stopRadius, float stopGap, float playheadRadius) {
 
         if (right <= left) return;
 
@@ -159,6 +205,14 @@ public final class WavyProgressRenderer {
             canvas.drawPath(path, paint);
         }
 
+        // Playhead: the dot marks where playback is, the way a handle reads on a slider.
+        // It sits on the flat centre line for the same reason the stop indicator does.
+        if (playheadRadius > 0f) {
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(activeColor);
+            canvas.drawCircle(playedEnd, centerY, playheadRadius, paint);
+        }
+
         // Stop indicator sits on the flat centre line, matching how the wave starts flat
         // at the leading edge. A dot that rode the wave would look like it was sliding.
         float stopX = right - stopRadius;
@@ -187,7 +241,7 @@ public final class WavyProgressRenderer {
 
         path.moveTo(startX, centerY + offsetAt(startX, originX, amplitude));
 
-        for (float x = startX + STEP_PX; x < endX; x += STEP_PX) {
+        for (float x = startX + stepPx; x < endX; x += stepPx) {
             path.lineTo(x, centerY + offsetAt(x, originX, amplitude));
         }
 
